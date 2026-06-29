@@ -1,0 +1,196 @@
+/* 
+=============================================
+Dreambuilder Investments Custom Style Sheet
+Brand Concept: "The Quiet Power" - Dark Navy & Metallic Gold
+=============================================
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap');
+
+:root {
+  --color-navy-base: #0B192C;
+  --color-navy-surface: #1E2A3B;
+  --color-navy-border: #2D3A4F;
+  --color-gold-base: #D4AF37;
+  --color-gold-hover: #F5D061;
+  --color-gold-glow: rgba(212, 175, 55, 0.25);
+  --color-gold-light: rgba(212, 175, 55, 0.1);
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #E2E8F0;
+  --color-text-muted: #94A3B8;
+  
+  --font-headline: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Light Mode Overrides */
+html:not(.dark) {
+  --color-navy-base: #F8FAFC;
+  --color-navy-surface: #FFFFFF;
+  --color-navy-border: #E2E8F0;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748B;
+  --color-gold-glow: rgba(212, 175, 55, 0.15);
+}
+
+/* Base resets and smooth scroll */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-navy-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+body {
+  background-color: var(--color-navy-base);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-navy-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-navy-border);
+  border-radius: 5px;
+  border: 2px solid var(--color-navy-base);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-base);
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headline);
+  color: var(--color-text-primary);
+}
+
+/* Custom micro-animations */
+.hover-gold-card {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid var(--color-navy-border);
+}
+.hover-gold-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-gold-base);
+  box-shadow: 0 12px 30px -10px var(--color-gold-glow);
+}
+
+.gold-glow-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+}
+.gold-glow-btn:hover {
+  box-shadow: 0 0 15px 3px var(--color-gold-glow);
+  transform: translateY(-1px);
+}
+
+/* Glassmorphism Navigation */
+.nav-glass {
+  background: rgba(30, 42, 59, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(45, 58, 79, 0.5);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+html:not(.dark) .nav-glass {
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* Active navigation tabs underline animation */
+.nav-tab-active {
+  color: var(--color-text-primary);
+  position: relative;
+}
+.nav-tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  background-color: var(--color-gold-base);
+}
+
+.nav-tab-hover {
+  position: relative;
+}
+.nav-tab-hover::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-gold-base);
+  transition: all 0.3s ease;
+}
+.nav-tab-hover:hover::after {
+  width: 60%;
+  left: 20%;
+}
+
+/* Animated interactive tracker elements */
+.chart-bar-grow {
+  transform-origin: bottom;
+  animation: growBar 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes growBar {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Glowing text highlight */
+.text-gold-highlight {
+  color: var(--color-gold-base);
+  background: linear-gradient(135deg, var(--color-gold-base) 0%, #FFF5D0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Preloader animation styles */
+.preloader-fade {
+  animation: fadeOut 0.5s ease forwards;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Interactive Dashboard Widgets */
+.dashboard-card-glow {
+  background: rgba(30, 42, 59, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  backdrop-filter: blur(8px);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+html:not(.dark) .dashboard-card-glow {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+/* Scroll Triggered Animations */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-in-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
